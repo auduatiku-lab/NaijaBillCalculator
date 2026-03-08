@@ -1,0 +1,1117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nigerian Treasury Bill Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .header-bg {
+            background: linear-gradient(to right, #00522E, #006400);
+        }
+        /* Hide the default datalist dropdown arrow */
+        #tenorInput::-webkit-calendar-picker-indicator {
+            display: none !important;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <header class="header-bg text-white p-2 md:p-3 shadow-md">
+        <div class="container mx-auto">
+            <h1 class="text-lg md:text-xl font-bold">Nigerian Treasury Bill (T-Bill) Calculator</h1>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 pb-4 pt-2">
+        <div class="grid grid-cols-1 md:grid-cols-1 justify-items-center">
+            <div class="w-full max-w-[28rem]">
+                <div class="bg-white px-4 sm:px-6 py-2.5 rounded-lg shadow-md">
+                    <div class="grid grid-cols-1 gap-3">
+                        <div>
+                            <label for="faceValue" class="block text-sm font-medium text-gray-700">Face Value (₦)</label>
+                            <input type="text" id="faceValue" inputmode="numeric" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500" placeholder="e.g., 1b or 1e9 or 1,000,000,000.00">
+                        </div>
+                        <div>
+                            <label for="tenorInput" class="block text-sm font-medium text-gray-700">Select NTB or OMO maturity</label>
+                            <div class="relative mt-1">
+                                <!-- Initial padding is pr-10. JS will toggle to responsive padding (mobile 160px, desktop 245px) when typing. -->
+                                <input type="text" id="tenorInput" list="maturities" class="block w-full pl-3 pr-10 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500" placeholder="Type to search for a maturity...">
+                                
+                                <!-- Responsive Position: right-[140px] on mobile, right-[225px] on desktop -->
+                                <button type="button" id="clearTenor" class="absolute right-[140px] md:right-[225px] top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-red-500 focus:outline-none hidden p-1 rounded-full hover:bg-gray-100 transition-colors" title="Clear selection">
+                                    <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <datalist id="maturities">
+                                <!-- Full Inventory -->
+                                <option value="14 Oct 2025 OMO" data-value="2025-10-14"></option>
+                                <option value="16 Oct 2025 NTB" data-value="2025-10-16"></option>
+                                <option value="21 Oct 2025 OMO" data-value="2025-10-21"></option>
+                                <option value="23 Oct 2025 NTB" data-value="2025-10-23"></option>
+                                <option value="28 Oct 2025 OMO" data-value="2025-10-28"></option>
+                                <option value="30 Oct 2025 NTB" data-value="2025-10-30"></option>
+                                <option value="4 Nov 2025 OMO" data-value="2025-11-04"></option>
+                                <option value="6 Nov 2025 NTB" data-value="2025-11-06"></option>
+                                <option value="11 Nov 2025 OMO" data-value="2025-11-11"></option>
+                                <option value="13 Nov 2025 NTB" data-value="2025-11-13"></option>
+                                <option value="18 Nov 2025 OMO" data-value="2025-11-18"></option>
+                                <option value="20 Nov 2025 NTB" data-value="2025-11-20"></option>
+                                <option value="25 Nov 2025 OMO" data-value="2025-11-25"></option>
+                                <option value="27 Nov 2025 NTB" data-value="2025-11-27"></option>
+                                <option value="2 Dec 2025 OMO" data-value="2025-12-02"></option>
+                                <option value="4 Dec 2025 NTB" data-value="2025-12-04"></option>
+                                <option value="9 Dec 2025 OMO" data-value="2025-12-09"></option>
+                                <option value="11 Dec 2025 NTB" data-value="2025-12-11"></option>
+                                <option value="16 Dec 2025 OMO" data-value="2025-12-16"></option>
+                                <option value="18 Dec 2025 NTB" data-value="2025-12-18"></option>
+                                <option value="23 Dec 2025 OMO" data-value="2025-12-23"></option>
+                                <option value="25 Dec 2025 NTB" data-value="2025-12-25"></option>
+                                <option value="30 Dec 2025 OMO" data-value="2025-12-30"></option>
+                                <option value="1 Jan 2026 NTB" data-value="2026-01-01"></option>
+                                <option value="6 Jan 2026 OMO" data-value="2026-01-06"></option>
+                                <option value="8 Jan 2026 NTB" data-value="2026-01-08"></option>
+                                <option value="13 Jan 2026 OMO" data-value="2026-01-13"></option>
+                                <option value="15 Jan 2026 NTB" data-value="2026-01-15"></option>
+                                <option value="20 Jan 2026 OMO" data-value="2026-01-20"></option>
+                                <option value="22 Jan 2026 NTB" data-value="2026-01-22"></option>
+                                <option value="27 Jan 2026 OMO" data-value="2026-01-27"></option>
+                                <option value="29 Jan 2026 NTB" data-value="2026-01-29"></option>
+                                <option value="3 Feb 2026 OMO" data-value="2026-02-03"></option>
+                                <option value="5 Feb 2026 NTB" data-value="2026-02-05"></option>
+                                <option value="10 Feb 2026 OMO" data-value="2026-02-10"></option>
+                                <option value="12 Feb 2026 NTB" data-value="2026-02-12"></option>
+                                <option value="17 Feb 2026 OMO" data-value="2026-02-17"></option>
+                                <option value="19 Feb 2026 NTB" data-value="2026-02-19"></option>
+                                <option value="24 Feb 2026 OMO" data-value="2026-02-24"></option>
+                                <option value="26 Feb 2026 NTB" data-value="2026-02-26"></option>
+                                <option value="3 Mar 2026 OMO" data-value="2026-03-03"></option>
+                                <option value="5 Mar 2026 NTB" data-value="2026-03-05"></option>
+                                <option value="10 Mar 2026 OMO" data-value="2026-03-10"></option>
+                                <option value="12 Mar 2026 NTB" data-value="2026-03-12"></option>
+                                <option value="17 Mar 2026 OMO" data-value="2026-03-17"></option>
+                                <option value="19 Mar 2026 NTB" data-value="2026-03-19"></option>
+                                <option value="24 Mar 2026 OMO" data-value="2026-03-24"></option>
+                                <option value="26 Mar 2026 NTB" data-value="2026-03-26"></option>
+                                <option value="31 Mar 2026 OMO" data-value="2026-03-31"></option>
+                                <option value="2 Apr 2026 NTB" data-value="2026-04-02"></option>
+                                <option value="7 Apr 2026 OMO" data-value="2026-04-07"></option>
+                                <option value="9 Apr 2026 NTB" data-value="2026-04-09"></option>
+                                <option value="14 Apr 2026 OMO" data-value="2026-04-14"></option>
+                                <option value="16 Apr 2026 NTB" data-value="2026-04-16"></option>
+                                <option value="21 Apr 2026 OMO" data-value="2026-04-21"></option>
+                                <option value="23 Apr 2026 NTB" data-value="2026-04-23"></option>
+                                <option value="28 Apr 2026 OMO" data-value="2026-04-28"></option>
+                                <option value="30 Apr 2026 NTB" data-value="2026-04-30"></option>
+                                <option value="5 May 2026 OMO" data-value="2026-05-05"></option>
+                                <option value="7 May 2026 NTB" data-value="2026-05-07"></option>
+                                <option value="12 May 2026 OMO" data-value="2026-05-12"></option>
+                                <option value="14 May 2026 NTB" data-value="2026-05-14"></option>
+                                <option value="19 May 2026 OMO" data-value="2026-05-19"></option>
+                                <option value="21 May 2026 NTB" data-value="2026-05-21"></option>
+                                <option value="26 May 2026 OMO" data-value="2026-05-26"></option>
+                                <option value="28 May 2026 NTB" data-value="2026-05-28"></option>
+                                <option value="2 Jun 2026 OMO" data-value="2026-06-02"></option>
+                                <option value="4 Jun 2026 NTB" data-value="2026-06-04"></option>
+                                <option value="9 Jun 2026 OMO" data-value="2026-06-09"></option>
+                                <option value="11 Jun 2026 NTB" data-value="2026-06-11"></option>
+                                <option value="16 Jun 2026 OMO" data-value="2026-06-16"></option>
+                                <option value="18 Jun 2026 NTB" data-value="2026-06-18"></option>
+                                <option value="23 Jun 2026 OMO" data-value="2026-06-23"></option>
+                                <option value="25 Jun 2026 NTB" data-value="2026-06-25"></option>
+                                <option value="30 Jun 2026 OMO" data-value="2026-06-30"></option>
+                                <option value="2 Jul 2026 NTB" data-value="2026-07-02"></option>
+                                <option value="7 Jul 2026 OMO" data-value="2026-07-07"></option>
+                                <option value="9 Jul 2026 NTB" data-value="2026-07-09"></option>
+                                <option value="14 Jul 2026 OMO" data-value="2026-07-14"></option>
+                                <option value="16 Jul 2026 NTB" data-value="2026-07-16"></option>
+                                <option value="21 Jul 2026 OMO" data-value="2026-07-21"></option>
+                                <option value="23 Jul 2026 NTB" data-value="2026-07-23"></option>
+                                <option value="28 Jul 2026 OMO" data-value="2026-07-28"></option>
+                                <option value="30 Jul 2026 NTB" data-value="2026-07-30"></option>
+                                <option value="4 Aug 2026 OMO" data-value="2026-08-04"></option>
+                                <option value="6 Aug 2026 NTB" data-value="2026-08-06"></option>
+                                <option value="11 Aug 2026 OMO" data-value="2026-08-11"></option>
+                                <option value="13 Aug 2026 NTB" data-value="2026-08-13"></option>
+                                <option value="18 Aug 2026 OMO" data-value="2026-08-18"></option>
+                                <option value="20 Aug 2026 NTB" data-value="2026-08-20"></option>
+                                <option value="25 Aug 2026 OMO" data-value="2026-08-25"></option>
+                                <option value="27 Aug 2026 NTB" data-value="2026-08-27"></option>
+                                <option value="1 Sep 2026 OMO" data-value="2026-09-01"></option>
+                                <option value="3 Sep 2026 NTB" data-value="2026-09-03"></option>
+                                <option value="8 Sep 2026 OMO" data-value="2026-09-08"></option>
+                                <option value="10 Sep 2026 NTB" data-value="2026-09-10"></option>
+                                <option value="15 Sep 2026 OMO" data-value="2026-09-15"></option>
+                                <option value="17 Sep 2026 NTB" data-value="2026-09-17"></option>
+                                <option value="22 Sep 2026 OMO" data-value="2026-09-22"></option>
+                                <option value="24 Sep 2026 NTB" data-value="2026-09-24"></option>
+                                <option value="29 Sep 2026 OMO" data-value="2026-09-29"></option>
+                                <option value="1 Oct 2026 NTB" data-value="2026-10-01"></option>
+                                <option value="6 Oct 2026 OMO" data-value="2026-10-06"></option>
+                                <option value="8 Oct 2026 NTB" data-value="2026-10-08"></option>
+                                <option value="13 Oct 2026 OMO" data-value="2026-10-13"></option>
+                                <option value="15 Oct 2026 NTB" data-value="2026-10-15"></option>
+                                <option value="20 Oct 2026 OMO" data-value="2026-10-20"></option>
+                                <option value="22 Oct 2026 NTB" data-value="2026-10-22"></option>
+                                <option value="27 Oct 2026 OMO" data-value="2026-10-27"></option>
+                                <option value="29 Oct 2026 NTB" data-value="2026-10-29"></option>
+                                <option value="3 Nov 2026 OMO" data-value="2026-11-03"></option>
+                                <option value="5 Nov 2026 NTB" data-value="2026-11-05"></option>
+                                <option value="10 Nov 2026 OMO" data-value="2026-11-10"></option>
+                                <option value="12 Nov 2026 NTB" data-value="2026-11-12"></option>
+                                <option value="17 Nov 2026 OMO" data-value="2026-11-17"></option>
+                                <option value="19 Nov 2026 NTB" data-value="2026-11-19"></option>
+                                <option value="24 Nov 2026 OMO" data-value="2026-11-24"></option>
+                                <option value="26 Nov 2026 NTB" data-value="2026-11-26"></option>
+                                <option value="1 Dec 2026 OMO" data-value="2026-12-01"></option>
+                                <option value="3 Dec 2026 NTB" data-value="2026-12-03"></option>
+                                <option value="8 Dec 2026 OMO" data-value="2026-12-08"></option>
+                                <option value="10 Dec 2026 NTB" data-value="2026-12-10"></option>
+                                <option value="15 Dec 2026 OMO" data-value="2026-12-15"></option>
+                                <option value="17 Dec 2026 NTB" data-value="2026-12-17"></option>
+                                <option value="22 Dec 2026 OMO" data-value="2026-12-22"></option>
+                                <option value="24 Dec 2026 NTB" data-value="2026-12-24"></option>
+                                <option value="29 Dec 2026 OMO" data-value="2026-12-29"></option>
+                                <option value="31 Dec 2026 NTB" data-value="2026-12-31"></option>
+                                <option value="5 Jan 2027 OMO" data-value="2027-01-05"></option>
+                                <option value="7 Jan 2027 NTB" data-value="2027-01-07"></option>
+                                <option value="12 Jan 2027 OMO" data-value="2027-01-12"></option>
+                                <option value="14 Jan 2027 NTB" data-value="2027-01-14"></option>
+                                <option value="19 Jan 2027 OMO" data-value="2027-01-19"></option>
+                                <option value="21 Jan 2027 NTB" data-value="2027-01-21"></option>
+                                <option value="26 Jan 2027 OMO" data-value="2027-01-26"></option>
+                                <option value="28 Jan 2027 NTB" data-value="2027-01-28"></option>
+                                <option value="2 Feb 2027 OMO" data-value="2027-02-02"></option>
+                                <option value="4 Feb 2027 NTB" data-value="2027-02-04"></option>
+                                <option value="9 Feb 2027 OMO" data-value="2027-02-09"></option>
+                                <option value="11 Feb 2027 NTB" data-value="2027-02-11"></option>
+                                <option value="16 Feb 2027 OMO" data-value="2027-02-16"></option>
+                                <option value="18 Feb 2027 NTB" data-value="2027-02-18"></option>
+                                <option value="23 Feb 2027 OMO" data-value="2027-02-23"></option>
+                                <option value="25 Feb 2027 NTB" data-value="2027-02-25"></option>
+                                <option value="2 Mar 2027 OMO" data-value="2027-03-02"></option>
+                                <option value="4 Mar 2027 NTB" data-value="2027-03-04"></option>
+                                <option value="9 Mar 2027 OMO" data-value="2027-03-09"></option>
+                                <option value="11 Mar 2027 NTB" data-value="2027-03-11"></option>
+                                <option value="16 Mar 2027 OMO" data-value="2027-03-16"></option>
+                                <option value="18 Mar 2027 NTB" data-value="2027-03-18"></option>
+                                <option value="23 Mar 2027 OMO" data-value="2027-03-23"></option>
+                                <option value="25 Mar 2027 NTB" data-value="2027-03-25"></option>
+                                <option value="30 Mar 2027 OMO" data-value="2027-03-30"></option>
+                                <option value="1 Apr 2027 NTB" data-value="2027-04-01"></option>
+                                <option value="6 Apr 2027 OMO" data-value="2027-04-06"></option>
+                                <option value="8 Apr 2027 NTB" data-value="2027-04-08"></option>
+                                <option value="13 Apr 2027 OMO" data-value="2027-04-13"></option>
+                                <option value="15 Apr 2027 NTB" data-value="2027-04-15"></option>
+                                <option value="20 Apr 2027 OMO" data-value="2027-04-20"></option>
+                                <option value="22 Apr 2027 NTB" data-value="2027-04-22"></option>
+                                <option value="27 Apr 2027 OMO" data-value="2027-04-27"></option>
+                                <option value="29 Apr 2027 NTB" data-value="2027-04-29"></option>
+                                <option value="4 May 2027 OMO" data-value="2027-05-04"></option>
+                                <option value="6 May 2027 NTB" data-value="2027-05-06"></option>
+                                <option value="11 May 2027 OMO" data-value="2027-05-11"></option>
+                                <option value="13 May 2027 NTB" data-value="2027-05-13"></option>
+                                <option value="18 May 2027 OMO" data-value="2027-05-18"></option>
+                                <option value="20 May 2027 NTB" data-value="2027-05-20"></option>
+                                <option value="25 May 2027 OMO" data-value="2027-05-25"></option>
+                                <option value="27 May 2027 NTB" data-value="2027-05-27"></option>
+                                <option value="1 Jun 2027 OMO" data-value="2027-06-01"></option>
+                                <option value="3 Jun 2027 NTB" data-value="2027-06-03"></option>
+                                <option value="8 Jun 2027 OMO" data-value="2027-06-08"></option>
+                                <option value="10 Jun 2027 NTB" data-value="2027-06-10"></option>
+                                <option value="15 Jun 2027 OMO" data-value="2027-06-15"></option>
+                                <option value="17 Jun 2027 NTB" data-value="2027-06-17"></option>
+                                <option value="22 Jun 2027 OMO" data-value="2027-06-22"></option>
+                                <option value="24 Jun 2027 NTB" data-value="2027-06-24"></option>
+                                <option value="29 Jun 2027 OMO" data-value="2027-06-29"></option>
+                                <option value="1 Jul 2027 NTB" data-value="2027-07-01"></option>
+                                <option value="6 Jul 2027 OMO" data-value="2027-07-06"></option>
+                                <option value="8 Jul 2027 NTB" data-value="2027-07-08"></option>
+                                <option value="13 Jul 2027 OMO" data-value="2027-07-13"></option>
+                                <option value="15 Jul 2027 NTB" data-value="2027-07-15"></option>
+                                <option value="20 Jul 2027 OMO" data-value="2027-07-20"></option>
+                                <option value="22 Jul 2027 NTB" data-value="2027-07-22"></option>
+                                <option value="27 Jul 2027 OMO" data-value="2027-07-27"></option>
+                                <option value="29 Jul 2027 NTB" data-value="2027-07-29"></option>
+                                <option value="3 Aug 2027 OMO" data-value="2027-08-03"></option>
+                                <option value="5 Aug 2027 NTB" data-value="2027-08-05"></option>
+                                <option value="10 Aug 2027 OMO" data-value="2027-08-10"></option>
+                                <option value="12 Aug 2027 NTB" data-value="2027-08-12"></option>
+                                <option value="17 Aug 2027 OMO" data-value="2027-08-17"></option>
+                                <option value="19 Aug 2027 NTB" data-value="2027-08-19"></option>
+                                <option value="24 Aug 2027 OMO" data-value="2027-08-24"></option>
+                                <option value="26 Aug 2027 NTB" data-value="2027-08-26"></option>
+                                <option value="31 Aug 2027 OMO" data-value="2027-08-31"></option>
+                                <option value="2 Sep 2027 NTB" data-value="2027-09-02"></option>
+                                <option value="7 Sep 2027 OMO" data-value="2027-09-07"></option>
+                                <option value="9 Sep 2027 NTB" data-value="2027-09-09"></option>
+                                <option value="14 Sep 2027 OMO" data-value="2027-09-14"></option>
+                                <option value="16 Sep 2027 NTB" data-value="2027-09-16"></option>
+                                <option value="21 Sep 2027 OMO" data-value="2027-09-21"></option>
+                                <option value="23 Sep 2027 NTB" data-value="2027-09-23"></option>
+                                <option value="28 Sep 2027 OMO" data-value="2027-09-28"></option>
+                                <option value="30 Sep 2027 NTB" data-value="2027-09-30"></option>
+                                <option value="5 Oct 2027 OMO" data-value="2027-10-05"></option>
+                                <option value="7 Oct 2027 NTB" data-value="2027-10-07"></option>
+                                <option value="12 Oct 2027 OMO" data-value="2027-10-12"></option>
+                                <option value="14 Oct 2027 NTB" data-value="2027-10-14"></option>
+                                <option value="19 Oct 2027 OMO" data-value="2027-10-19"></option>
+                                <option value="21 Oct 2027 NTB" data-value="2027-10-21"></option>
+                                <option value="26 Oct 2027 OMO" data-value="2027-10-26"></option>
+                                <option value="28 Oct 2027 NTB" data-value="2027-10-28"></option>
+                                <option value="2 Nov 2027 OMO" data-value="2027-11-02"></option>
+                                <option value="4 Nov 2027 NTB" data-value="2027-11-04"></option>
+                                <option value="9 Nov 2027 OMO" data-value="2027-11-09"></option>
+                                <option value="11 Nov 2027 NTB" data-value="2027-11-11"></option>
+                                <option value="16 Nov 2027 OMO" data-value="2027-11-16"></option>
+                                <option value="18 Nov 2027 NTB" data-value="2027-11-18"></option>
+                                <option value="23 Nov 2027 OMO" data-value="2027-11-23"></option>
+                                <option value="25 Nov 2027 NTB" data-value="2027-11-25"></option>
+                                <option value="30 Nov 2027 OMO" data-value="2027-11-30"></option>
+                                <option value="2 Dec 2027 NTB" data-value="2027-12-02"></option>
+                                <option value="7 Dec 2027 OMO" data-value="2027-12-07"></option>
+                                <option value="9 Dec 2027 NTB" data-value="2027-12-09"></option>
+                                <option value="14 Dec 2027 OMO" data-value="2027-12-14"></option>
+                                <option value="16 Dec 2027 NTB" data-value="2027-12-16"></option>
+                                <option value="21 Dec 2027 OMO" data-value="2027-12-21"></option>
+                                <option value="23 Dec 2027 NTB" data-value="2027-12-23"></option>
+                                <option value="28 Dec 2027 OMO" data-value="2027-12-28"></option>
+                                <option value="30 Dec 2027 NTB" data-value="2027-12-30"></option>
+                                <option value="4 Jan 2028 OMO" data-value="2028-01-04"></option>
+                                <option value="6 Jan 2028 NTB" data-value="2028-01-06"></option>
+                                <option value="11 Jan 2028 OMO" data-value="2028-01-11"></option>
+                                <option value="13 Jan 2028 NTB" data-value="2028-01-13"></option>
+                                <option value="18 Jan 2028 OMO" data-value="2028-01-18"></option>
+                                <option value="20 Jan 2028 NTB" data-value="2028-01-20"></option>
+                                <option value="25 Jan 2028 OMO" data-value="2028-01-25"></option>
+                                <option value="27 Jan 2028 NTB" data-value="2028-01-27"></option>
+                                <option value="1 Feb 2028 OMO" data-value="2028-02-01"></option>
+                                <option value="3 Feb 2028 NTB" data-value="2028-02-03"></option>
+                                <option value="8 Feb 2028 OMO" data-value="2028-02-08"></option>
+                                <option value="10 Feb 2028 NTB" data-value="2028-02-10"></option>
+                                <option value="15 Feb 2028 OMO" data-value="2028-02-15"></option>
+                                <option value="17 Feb 2028 NTB" data-value="2028-02-17"></option>
+                                <option value="22 Feb 2028 OMO" data-value="2028-02-22"></option>
+                                <option value="24 Feb 2028 NTB" data-value="2028-02-24"></option>
+                                <option value="29 Feb 2028 OMO" data-value="2028-02-29"></option>
+                                <option value="2 Mar 2028 NTB" data-value="2028-03-02"></option>
+                                <option value="7 Mar 2028 OMO" data-value="2028-03-07"></option>
+                                <option value="9 Mar 2028 NTB" data-value="2028-03-09"></option>
+                                <option value="14 Mar 2028 OMO" data-value="2028-03-14"></option>
+                                <option value="16 Mar 2028 NTB" data-value="2028-03-16"></option>
+                                <option value="21 Mar 2028 OMO" data-value="2028-03-21"></option>
+                                <option value="23 Mar 2028 NTB" data-value="2028-03-23"></option>
+                                <option value="28 Mar 2028 OMO" data-value="2028-03-28"></option>
+                                <option value="30 Mar 2028 NTB" data-value="2028-03-30"></option>
+                                <option value="4 Apr 2028 OMO" data-value="2028-04-04"></option>
+                                <option value="6 Apr 2028 NTB" data-value="2028-04-06"></option>
+                                <option value="11 Apr 2028 OMO" data-value="2028-04-11"></option>
+                                <option value="13 Apr 2028 NTB" data-value="2028-04-13"></option>
+                                <option value="18 Apr 2028 OMO" data-value="2028-04-18"></option>
+                                <option value="20 Apr 2028 NTB" data-value="2028-04-20"></option>
+                                <option value="25 Apr 2028 OMO" data-value="2028-04-25"></option>
+                                <option value="27 Apr 2028 NTB" data-value="2028-04-27"></option>
+                                <option value="2 May 2028 OMO" data-value="2028-05-02"></option>
+                                <option value="4 May 2028 NTB" data-value="2028-05-04"></option>
+                                <option value="9 May 2028 OMO" data-value="2028-05-09"></option>
+                                <option value="11 May 2028 NTB" data-value="2028-05-11"></option>
+                                <option value="16 May 2028 OMO" data-value="2028-05-16"></option>
+                                <option value="18 May 2028 NTB" data-value="2028-05-18"></option>
+                                <option value="23 May 2028 OMO" data-value="2028-05-23"></option>
+                                <option value="25 May 2028 NTB" data-value="2028-05-25"></option>
+                                <option value="30 May 2028 OMO" data-value="2028-05-30"></option>
+                                <option value="1 Jun 2028 NTB" data-value="2028-06-01"></option>
+                                <option value="6 Jun 2028 OMO" data-value="2028-06-06"></option>
+                                <option value="8 Jun 2028 NTB" data-value="2028-06-08"></option>
+                                <option value="13 Jun 2028 OMO" data-value="2028-06-13"></option>
+                                <option value="15 Jun 2028 NTB" data-value="2028-06-15"></option>
+                                <option value="20 Jun 2028 OMO" data-value="2028-06-20"></option>
+                                <option value="22 Jun 2028 NTB" data-value="2028-06-22"></option>
+                                <option value="27 Jun 2028 OMO" data-value="2028-06-27"></option>
+                                <option value="29 Jun 2028 NTB" data-value="2028-06-29"></option>
+                                <option value="4 Jul 2028 OMO" data-value="2028-07-04"></option>
+                                <option value="6 Jul 2028 NTB" data-value="2028-07-06"></option>
+                                <option value="11 Jul 2028 OMO" data-value="2028-07-11"></option>
+                                <option value="13 Jul 2028 NTB" data-value="2028-07-13"></option>
+                                <option value="18 Jul 2028 OMO" data-value="2028-07-18"></option>
+                                <option value="20 Jul 2028 NTB" data-value="2028-07-20"></option>
+                                <option value="25 Jul 2028 OMO" data-value="2028-07-25"></option>
+                                <option value="27 Jul 2028 NTB" data-value="2028-07-27"></option>
+                                <option value="1 Aug 2028 OMO" data-value="2028-08-01"></option>
+                                <option value="3 Aug 2028 NTB" data-value="2028-08-03"></option>
+                                <option value="8 Aug 2028 OMO" data-value="2028-08-08"></option>
+                                <option value="10 Aug 2028 NTB" data-value="2028-08-10"></option>
+                                <option value="15 Aug 2028 OMO" data-value="2028-08-15"></option>
+                                <option value="17 Aug 2028 NTB" data-value="2028-08-17"></option>
+                                <option value="22 Aug 2028 OMO" data-value="2028-08-22"></option>
+                                <option value="24 Aug 2028 NTB" data-value="2028-08-24"></option>
+                                <option value="29 Aug 2028 OMO" data-value="2028-08-29"></option>
+                                <option value="31 Aug 2028 NTB" data-value="2028-08-31"></option>
+                                <option value="5 Sep 2028 OMO" data-value="2028-09-05"></option>
+                                <option value="7 Sep 2028 NTB" data-value="2028-09-07"></option>
+                                <option value="12 Sep 2028 OMO" data-value="2028-09-12"></option>
+                                <option value="14 Sep 2028 NTB" data-value="2028-09-14"></option>
+                                <option value="19 Sep 2028 OMO" data-value="2028-09-19"></option>
+                                <option value="21 Sep 2028 NTB" data-value="2028-09-21"></option>
+                                <option value="26 Sep 2028 OMO" data-value="2028-09-26"></option>
+                                <option value="28 Sep 2028 NTB" data-value="2028-09-28"></option>
+                                <option value="3 Oct 2028 OMO" data-value="2028-10-03"></option>
+                                <option value="5 Oct 2028 NTB" data-value="2028-10-05"></option>
+                                <option value="10 Oct 2028 OMO" data-value="2028-10-10"></option>
+                                <option value="12 Oct 2028 NTB" data-value="2028-10-12"></option>
+                                <option value="17 Oct 2028 OMO" data-value="2028-10-17"></option>
+                                <option value="19 Oct 2028 NTB" data-value="2028-10-19"></option>
+                                <option value="24 Oct 2028 OMO" data-value="2028-10-24"></option>
+                                <option value="26 Oct 2028 NTB" data-value="2028-10-26"></option>
+                                <option value="31 Oct 2028 OMO" data-value="2028-10-31"></option>
+                                <option value="2 Nov 2028 NTB" data-value="2028-11-02"></option>
+                                <option value="7 Nov 2028 OMO" data-value="2028-11-07"></option>
+                                <option value="9 Nov 2028 NTB" data-value="2028-11-09"></option>
+                                <option value="14 Nov 2028 OMO" data-value="2028-11-14"></option>
+                                <option value="16 Nov 2028 NTB" data-value="2028-11-16"></option>
+                                <option value="21 Nov 2028 OMO" data-value="2028-11-21"></option>
+                                <option value="23 Nov 2028 NTB" data-value="2028-11-23"></option>
+                                <option value="28 Nov 2028 OMO" data-value="2028-11-28"></option>
+                                <option value="30 Nov 2028 NTB" data-value="2028-11-30"></option>
+                                <option value="5 Dec 2028 OMO" data-value="2028-12-05"></option>
+                                <option value="7 Dec 2028 NTB" data-value="2028-12-07"></option>
+                                <option value="12 Dec 2028 OMO" data-value="2028-12-12"></option>
+                                <option value="14 Dec 2028 NTB" data-value="2028-12-14"></option>
+                                <option value="19 Dec 2028 OMO" data-value="2028-12-19"></option>
+                                <option value="21 Dec 2028 NTB" data-value="2028-12-21"></option>
+                                <option value="26 Dec 2028 OMO" data-value="2028-12-26"></option>
+                                <option value="28 Dec 2028 NTB" data-value="2028-12-28"></option>
+                                <option value="2 Jan 2029 OMO" data-value="2029-01-02"></option>
+                                <option value="4 Jan 2029 NTB" data-value="2029-01-04"></option>
+                                <option value="9 Jan 2029 OMO" data-value="2029-01-09"></option>
+                                <option value="11 Jan 2029 NTB" data-value="2029-01-11"></option>
+                                <option value="16 Jan 2029 OMO" data-value="2029-01-16"></option>
+                                <option value="18 Jan 2029 NTB" data-value="2029-01-18"></option>
+                                <option value="23 Jan 2029 OMO" data-value="2029-01-23"></option>
+                                <option value="25 Jan 2029 NTB" data-value="2029-01-25"></option>
+                                <option value="30 Jan 2029 OMO" data-value="2029-01-30"></option>
+                                <option value="1 Feb 2029 NTB" data-value="2029-02-01"></option>
+                                <option value="6 Feb 2029 OMO" data-value="2029-02-06"></option>
+                                <option value="8 Feb 2029 NTB" data-value="2029-02-08"></option>
+                                <option value="13 Feb 2029 OMO" data-value="2029-02-13"></option>
+                                <option value="15 Feb 2029 NTB" data-value="2029-02-15"></option>
+                                <option value="20 Feb 2029 OMO" data-value="2029-02-20"></option>
+                                <option value="22 Feb 2029 NTB" data-value="2029-02-22"></option>
+                                <option value="27 Feb 2029 OMO" data-value="2029-02-27"></option>
+                                <option value="1 Mar 2029 NTB" data-value="2029-03-01"></option>
+                                <option value="6 Mar 2029 OMO" data-value="2029-03-06"></option>
+                                <option value="8 Mar 2029 NTB" data-value="2029-03-08"></option>
+                                <option value="13 Mar 2029 OMO" data-value="2029-03-13"></option>
+                                <option value="15 Mar 2029 NTB" data-value="2029-03-15"></option>
+                                <option value="20 Mar 2029 OMO" data-value="2029-03-20"></option>
+                                <option value="22 Mar 2029 NTB" data-value="2029-03-22"></option>
+                                <option value="27 Mar 2029 OMO" data-value="2029-03-27"></option>
+                                <option value="29 Mar 2029 NTB" data-value="2029-03-29"></option>
+                                <option value="3 Apr 2029 OMO" data-value="2029-04-03"></option>
+                                <option value="5 Apr 2029 NTB" data-value="2029-04-05"></option>
+                                <option value="10 Apr 2029 OMO" data-value="2029-04-10"></option>
+                                <option value="12 Apr 2029 NTB" data-value="2029-04-12"></option>
+                                <option value="17 Apr 2029 OMO" data-value="2029-04-17"></option>
+                                <option value="19 Apr 2029 NTB" data-value="2029-04-19"></option>
+                                <option value="24 Apr 2029 OMO" data-value="2029-04-24"></option>
+                                <option value="26 Apr 2029 NTB" data-value="2029-04-26"></option>
+                                <option value="1 May 2029 OMO" data-value="2029-05-01"></option>
+                                <option value="3 May 2029 NTB" data-value="2029-05-03"></option>
+                                <option value="8 May 2029 OMO" data-value="2029-05-08"></option>
+                                <option value="10 May 2029 NTB" data-value="2029-05-10"></option>
+                                <option value="15 May 2029 OMO" data-value="2029-05-15"></option>
+                                <option value="17 May 2029 NTB" data-value="2029-05-17"></option>
+                                <option value="22 May 2029 OMO" data-value="2029-05-22"></option>
+                                <option value="24 May 2029 NTB" data-value="2029-05-24"></option>
+                                <option value="29 May 2029 OMO" data-value="2029-05-29"></option>
+                                <option value="31 May 2029 NTB" data-value="2029-05-31"></option>
+                                <option value="5 Jun 2029 OMO" data-value="2029-06-05"></option>
+                                <option value="7 Jun 2029 NTB" data-value="2029-06-07"></option>
+                                <option value="12 Jun 2029 OMO" data-value="2029-06-12"></option>
+                                <option value="14 Jun 2029 NTB" data-value="2029-06-14"></option>
+                                <option value="19 Jun 2029 OMO" data-value="2029-06-19"></option>
+                                <option value="21 Jun 2029 NTB" data-value="2029-06-21"></option>
+                                <option value="26 Jun 2029 OMO" data-value="2029-06-26"></option>
+                                <option value="28 Jun 2029 NTB" data-value="2029-06-28"></option>
+                                <option value="3 Jul 2029 OMO" data-value="2029-07-03"></option>
+                                <option value="5 Jul 2029 NTB" data-value="2029-07-05"></option>
+                                <option value="10 Jul 2029 OMO" data-value="2029-07-10"></option>
+                                <option value="12 Jul 2029 NTB" data-value="2029-07-12"></option>
+                                <option value="17 Jul 2029 OMO" data-value="2029-07-17"></option>
+                                <option value="19 Jul 2029 NTB" data-value="2029-07-19"></option>
+                                <option value="24 Jul 2029 OMO" data-value="2029-07-24"></option>
+                                <option value="26 Jul 2029 NTB" data-value="2029-07-26"></option>
+                                <option value="31 Jul 2029 OMO" data-value="2029-07-31"></option>
+                                <option value="2 Aug 2029 NTB" data-value="2029-08-02"></option>
+                                <option value="7 Aug 2029 OMO" data-value="2029-08-07"></option>
+                                <option value="9 Aug 2029 NTB" data-value="2029-08-09"></option>
+                                <option value="14 Aug 2029 OMO" data-value="2029-08-14"></option>
+                                <option value="16 Aug 2029 NTB" data-value="2029-08-16"></option>
+                                <option value="21 Aug 2029 OMO" data-value="2029-08-21"></option>
+                                <option value="23 Aug 2029 NTB" data-value="2029-08-23"></option>
+                                <option value="28 Aug 2029 OMO" data-value="2029-08-28"></option>
+                                <option value="30 Aug 2029 NTB" data-value="2029-08-30"></option>
+                                <option value="4 Sep 2029 OMO" data-value="2029-09-04"></option>
+                                <option value="6 Sep 2029 NTB" data-value="2029-09-06"></option>
+                                <option value="11 Sep 2029 OMO" data-value="2029-09-11"></option>
+                                <option value="13 Sep 2029 NTB" data-value="2029-09-13"></option>
+                                <option value="18 Sep 2029 OMO" data-value="2029-09-18"></option>
+                                <option value="20 Sep 2029 NTB" data-value="2029-09-20"></option>
+                                <option value="25 Sep 2029 OMO" data-value="2029-09-25"></option>
+                                <option value="27 Sep 2029 NTB" data-value="2029-09-27"></option>
+                                <option value="2 Oct 2029 OMO" data-value="2029-10-02"></option>
+                                <option value="4 Oct 2029 NTB" data-value="2029-10-04"></option>
+                                <option value="11 Oct 2033 OMO" data-value="2033-10-11"></option>
+                                <option value="13 Oct 2033 NTB" data-value="2033-10-13"></option>
+                                <option value="18 Oct 2033 OMO" data-value="2033-10-18"></option>
+                                <option value="20 Oct 2033 NTB" data-value="2033-10-20"></option>
+                                <option value="25 Oct 2033 OMO" data-value="2033-10-25"></option>
+                                <option value="27 Oct 2033 NTB" data-value="2033-10-27"></option>
+                                <option value="1 Nov 2033 OMO" data-value="2033-11-01"></option>
+                                <option value="3 Nov 2033 NTB" data-value="2033-11-03"></option>
+                                <option value="8 Nov 2033 OMO" data-value="2033-11-08"></option>
+                                <option value="10 Nov 2033 NTB" data-value="2033-11-10"></option>
+                                <option value="15 Nov 2033 OMO" data-value="2033-11-15"></option>
+                                <option value="17 Nov 2033 NTB" data-value="2033-11-17"></option>
+                                <option value="22 Nov 2033 OMO" data-value="2033-11-22"></option>
+                                <option value="24 Nov 2033 NTB" data-value="2033-11-24"></option>
+                                <option value="29 Nov 2033 OMO" data-value="2033-11-29"></option>
+                                <option value="1 Dec 2033 NTB" data-value="2033-12-01"></option>
+                                <option value="6 Dec 2033 OMO" data-value="2033-12-06"></option>
+                                <option value="8 Dec 2033 NTB" data-value="2033-12-08"></option>
+                                <option value="13 Dec 2033 OMO" data-value="2033-12-13"></option>
+                                <option value="15 Dec 2033 NTB" data-value="2033-12-15"></option>
+                                <option value="20 Dec 2033 OMO" data-value="2033-12-20"></option>
+                                <option value="22 Dec 2033 NTB" data-value="2033-12-22"></option>
+                                <option value="27 Dec 2033 OMO" data-value="2033-12-27"></option>
+                                <option value="29 Dec 2033 NTB" data-value="2033-12-29"></option>
+                                <option value="3 Jan 2034 OMO" data-value="2034-01-03"></option>
+                                <option value="5 Jan 2034 NTB" data-value="2034-01-05"></option>
+                                <option value="10 Jan 2034 OMO" data-value="2034-01-10"></option>
+                                <option value="12 Jan 2034 NTB" data-value="2034-01-12"></option>
+                                <option value="17 Jan 2034 OMO" data-value="2034-01-17"></option>
+                                <option value="19 Jan 2034 NTB" data-value="2034-01-19"></option>
+                                <option value="24 Jan 2034 OMO" data-value="2034-01-24"></option>
+                                <option value="26 Jan 2034 NTB" data-value="2034-01-26"></option>
+                                <option value="31 Jan 2034 OMO" data-value="2034-01-31"></option>
+                                <option value="2 Feb 2034 NTB" data-value="2034-02-02"></option>
+                                <option value="7 Feb 2034 OMO" data-value="2034-02-07"></option>
+                                <option value="9 Feb 2034 NTB" data-value="2034-02-09"></option>
+                                <option value="14 Feb 2034 OMO" data-value="2034-02-14"></option>
+                                <option value="16 Feb 2034 NTB" data-value="2034-02-16"></option>
+                                <option value="21 Feb 2034 OMO" data-value="2034-02-21"></option>
+                                <option value="23 Feb 2034 NTB" data-value="2034-02-23"></option>
+                                <option value="28 Feb 2034 OMO" data-value="2034-02-28"></option>
+                                <option value="2 Mar 2034 NTB" data-value="2034-03-02"></option>
+                                <option value="7 Mar 2034 OMO" data-value="2034-03-07"></option>
+                                <option value="9 Mar 2034 NTB" data-value="2034-03-09"></option>
+                                <option value="14 Mar 2034 OMO" data-value="2034-03-14"></option>
+                                <option value="16 Mar 2034 NTB" data-value="2034-03-16"></option>
+                                <option value="21 Mar 2034 OMO" data-value="2034-03-21"></option>
+                                <option value="23 Mar 2034 NTB" data-value="2034-03-23"></option>
+                                <option value="28 Mar 2034 OMO" data-value="2034-03-28"></option>
+                                <option value="30 Mar 2034 NTB" data-value="2034-03-30"></option>
+                                <option value="4 Apr 2034 OMO" data-value="2034-04-04"></option>
+                                <option value="6 Apr 2034 NTB" data-value="2034-04-06"></option>
+                                <option value="11 Apr 2034 OMO" data-value="2034-04-11"></option>
+                                <option value="13 Apr 2034 NTB" data-value="2034-04-13"></option>
+                                <option value="18 Apr 2034 OMO" data-value="2034-04-18"></option>
+                                <option value="20 Apr 2034 NTB" data-value="2034-04-20"></option>
+                                <option value="25 Apr 2034 OMO" data-value="2034-04-25"></option>
+                                <option value="27 Apr 2034 NTB" data-value="2034-04-27"></option>
+                                <option value="2 May 2034 OMO" data-value="2034-05-02"></option>
+                                <option value="4 May 2034 NTB" data-value="2034-05-04"></option>
+                                <option value="9 May 2034 OMO" data-value="2034-05-09"></option>
+                                <option value="11 May 2034 NTB" data-value="2034-05-11"></option>
+                                <option value="16 May 2034 OMO" data-value="2034-05-16"></option>
+                                <option value="18 May 2034 NTB" data-value="2034-05-18"></option>
+                                <option value="23 May 2034 OMO" data-value="2034-05-23"></option>
+                                <option value="25 May 2034 NTB" data-value="2034-05-25"></option>
+                                <option value="30 May 2034 OMO" data-value="2034-05-30"></option>
+                                <option value="1 Jun 2034 NTB" data-value="2034-06-01"></option>
+                                <option value="6 Jun 2034 OMO" data-value="2034-06-06"></option>
+                                <option value="8 Jun 2034 NTB" data-value="2034-06-08"></option>
+                                <option value="13 Jun 2034 OMO" data-value="2034-06-13"></option>
+                                <option value="15 Jun 2034 NTB" data-value="2034-06-15"></option>
+                                <option value="20 Jun 2034 OMO" data-value="2034-06-20"></option>
+                                <option value="22 Jun 2034 NTB" data-value="2034-06-22"></option>
+                                <option value="27 Jun 2034 OMO" data-value="2034-06-27"></option>
+                                <option value="29 Jun 2034 NTB" data-value="2034-06-29"></option>
+                                <option value="4 Jul 2034 OMO" data-value="2034-07-04"></option>
+                                <option value="6 Jul 2034 NTB" data-value="2034-07-06"></option>
+                                <option value="11 Jul 2034 OMO" data-value="2034-07-11"></option>
+                                <option value="13 Jul 2034 NTB" data-value="2034-07-13"></option>
+                                <option value="18 Jul 2034 OMO" data-value="2034-07-18"></option>
+                                <option value="20 Jul 2034 NTB" data-value="2034-07-20"></option>
+                                <option value="25 Jul 2034 OMO" data-value="2034-07-25"></option>
+                                <option value="27 Jul 2034 NTB" data-value="2034-07-27"></option>
+                                <option value="1 Aug 2034 OMO" data-value="2034-08-01"></option>
+                                <option value="3 Aug 2034 NTB" data-value="2034-08-03"></option>
+                                <option value="8 Aug 2034 OMO" data-value="2034-08-08"></option>
+                                <option value="10 Aug 2034 NTB" data-value="2034-08-10"></option>
+                                <option value="15 Aug 2034 OMO" data-value="2034-08-15"></option>
+                                <option value="17 Aug 2034 NTB" data-value="2034-08-17"></option>
+                                <option value="22 Aug 2034 OMO" data-value="2034-08-22"></option>
+                                <option value="24 Aug 2034 NTB" data-value="2034-08-24"></option>
+                                <option value="29 Aug 2034 OMO" data-value="2034-08-29"></option>
+                                <option value="31 Aug 2034 NTB" data-value="2034-08-31"></option>
+                                <option value="5 Sep 2034 OMO" data-value="2034-09-05"></option>
+                                <option value="7 Sep 2034 NTB" data-value="2034-09-07"></option>
+                                <option value="12 Sep 2034 OMO" data-value="2034-09-12"></option>
+                                <option value="14 Sep 2034 NTB" data-value="2034-09-14"></option>
+                                <option value="19 Sep 2034 OMO" data-value="2034-09-19"></option>
+                                <option value="21 Sep 2034 NTB" data-value="2034-09-21"></option>
+                                <option value="26 Sep 2034 OMO" data-value="2034-09-26"></option>
+                                <option value="28 Sep 2034 NTB" data-value="2034-09-28"></option>
+                                <option value="3 Oct 2034 OMO" data-value="2034-10-03"></option>
+                                <option value="5 Oct 2034 NTB" data-value="2034-10-05"></option>
+                                <option value="10 Oct 2034 OMO" data-value="2034-10-10"></option>
+                                <option value="12 Oct 2034 NTB" data-value="2034-10-12"></option>
+                                <option value="17 Oct 2034 OMO" data-value="2034-10-17"></option>
+                                <option value="19 Oct 2034 NTB" data-value="2034-10-19"></option>
+                                <option value="24 Oct 2034 OMO" data-value="2034-10-24"></option>
+                                <option value="26 Oct 2034 NTB" data-value="2034-10-26"></option>
+                                <option value="31 Oct 2034 OMO" data-value="2034-10-31"></option>
+                                <option value="2 Nov 2034 NTB" data-value="2034-11-02"></option>
+                                <option value="7 Nov 2034 OMO" data-value="2034-11-07"></option>
+                                <option value="9 Nov 2034 NTB" data-value="2034-11-09"></option>
+                                <option value="14 Nov 2034 OMO" data-value="2034-11-14"></option>
+                                <option value="16 Nov 2034 NTB" data-value="2034-11-16"></option>
+                                <option value="21 Nov 2034 OMO" data-value="2034-11-21"></option>
+                                <option value="23 Nov 2034 NTB" data-value="2034-11-23"></option>
+                                <option value="28 Nov 2034 OMO" data-value="2034-11-28"></option>
+                                <option value="30 Nov 2034 NTB" data-value="2034-11-30"></option>
+                                <option value="5 Dec 2034 OMO" data-value="2034-12-05"></option>
+                                <option value="7 Dec 2034 NTB" data-value="2034-12-07"></option>
+                                <option value="12 Dec 2034 OMO" data-value="2034-12-12"></option>
+                                <option value="14 Dec 2034 NTB" data-value="2034-12-14"></option>
+                                <option value="19 Dec 2034 OMO" data-value="2034-12-19"></option>
+                                <option value="21 Dec 2034 NTB" data-value="2034-12-21"></option>
+                                <option value="26 Dec 2034 OMO" data-value="2034-12-26"></option>
+                                <option value="28 Dec 2034 NTB" data-value="2034-12-28"></option>
+                                <option value="2 Jan 2035 OMO" data-value="2035-01-02"></option>
+                                <option value="4 Jan 2035 NTB" data-value="2035-01-04"></option>
+                                <option value="9 Jan 2035 OMO" data-value="2035-01-09"></option>
+                                <option value="11 Jan 2035 NTB" data-value="2035-01-11"></option>
+                                <option value="16 Jan 2035 OMO" data-value="2035-01-16"></option>
+                                <option value="18 Jan 2035 NTB" data-value="2035-01-18"></option>
+                                <option value="23 Jan 2035 OMO" data-value="2035-01-23"></option>
+                                <option value="25 Jan 2035 NTB" data-value="2035-01-25"></option>
+                                <option value="30 Jan 2035 OMO" data-value="2035-01-30"></option>
+                                <option value="1 Feb 2035 NTB" data-value="2035-02-01"></option>
+                                <option value="6 Feb 2035 OMO" data-value="2035-02-06"></option>
+                                <option value="8 Feb 2035 NTB" data-value="2035-02-08"></option>
+                                <option value="13 Feb 2035 OMO" data-value="2035-02-13"></option>
+                                <option value="15 Feb 2035 NTB" data-value="2035-02-15"></option>
+                                <option value="20 Feb 2035 OMO" data-value="2035-02-20"></option>
+                                <option value="22 Feb 2035 NTB" data-value="2035-02-22"></option>
+                                <option value="27 Feb 2035 OMO" data-value="2035-02-27"></option>
+                                <option value="1 Mar 2035 NTB" data-value="2035-03-01"></option>
+                                <option value="6 Mar 2035 OMO" data-value="2035-03-06"></option>
+                                <option value="8 Mar 2035 NTB" data-value="2035-03-08"></option>
+                                <option value="13 Mar 2035 OMO" data-value="2035-03-13"></option>
+                                <option value="15 Mar 2035 NTB" data-value="2035-03-15"></option>
+                                <option value="20 Mar 2035 OMO" data-value="2035-03-20"></option>
+                                <option value="22 Mar 2035 NTB" data-value="2035-03-22"></option>
+                                <option value="27 Mar 2035 OMO" data-value="2035-03-27"></option>
+                                <option value="29 Mar 2035 NTB" data-value="2035-03-29"></option>
+                                <option value="3 Apr 2035 OMO" data-value="2035-04-03"></option>
+                                <option value="5 Apr 2035 NTB" data-value="2035-04-05"></option>
+                                <option value="10 Apr 2035 OMO" data-value="2035-04-10"></option>
+                                <option value="12 Apr 2035 NTB" data-value="2035-04-12"></option>
+                                <option value="17 Apr 2035 OMO" data-value="2035-04-17"></option>
+                                <option value="19 Apr 2035 NTB" data-value="2035-04-19"></option>
+                                <option value="24 Apr 2035 OMO" data-value="2035-04-24"></option>
+                                <option value="26 Apr 2035 NTB" data-value="2035-04-26"></option>
+                                <option value="1 May 2035 OMO" data-value="2035-05-01"></option>
+                                <option value="3 May 2035 NTB" data-value="2035-05-03"></option>
+                                <option value="8 May 2035 OMO" data-value="2035-05-08"></option>
+                                <option value="10 May 2035 NTB" data-value="2035-05-10"></option>
+                                <option value="15 May 2035 OMO" data-value="2035-05-15"></option>
+                                <option value="17 May 2035 NTB" data-value="2035-05-17"></option>
+                                <option value="22 May 2035 OMO" data-value="2035-05-22"></option>
+                                <option value="24 May 2035 NTB" data-value="2035-05-24"></option>
+                                <option value="29 May 2035 OMO" data-value="2035-05-29"></option>
+                                <option value="31 May 2035 NTB" data-value="2035-05-31"></option>
+                                <option value="5 Jun 2035 OMO" data-value="2035-06-05"></option>
+                                <option value="7 Jun 2035 NTB" data-value="2035-06-07"></option>
+                                <option value="12 Jun 2035 OMO" data-value="2035-06-12"></option>
+                                <option value="14 Jun 2035 NTB" data-value="2035-06-14"></option>
+                                <option value="19 Jun 2035 OMO" data-value="2035-06-19"></option>
+                                <option value="21 Jun 2035 NTB" data-value="2035-06-21"></option>
+                                <option value="26 Jun 2035 OMO" data-value="2035-06-26"></option>
+                                <option value="28 Jun 2035 NTB" data-value="2035-06-28"></option>
+                                <option value="3 Jul 2035 OMO" data-value="2035-07-03"></option>
+                                <option value="5 Jul 2035 NTB" data-value="2035-07-05"></option>
+                                <option value="10 Jul 2035 OMO" data-value="2035-07-10"></option>
+                                <option value="12 Jul 2035 NTB" data-value="2035-07-12"></option>
+                                <option value="17 Jul 2035 OMO" data-value="2035-07-17"></option>
+                                <option value="19 Jul 2035 NTB" data-value="2035-07-19"></option>
+                                <option value="24 Jul 2035 OMO" data-value="2035-07-24"></option>
+                                <option value="26 Jul 2035 NTB" data-value="2035-07-26"></option>
+                                <option value="31 Jul 2035 OMO" data-value="2035-07-31"></option>
+                                <option value="2 Aug 2035 NTB" data-value="2035-08-02"></option>
+                                <option value="7 Aug 2035 OMO" data-value="2035-08-07"></option>
+                                <option value="9 Aug 2035 NTB" data-value="2035-08-09"></option>
+                                <option value="14 Aug 2035 OMO" data-value="2035-08-14"></option>
+                                <option value="16 Aug 2035 NTB" data-value="2035-08-16"></option>
+                                <option value="21 Aug 2035 OMO" data-value="2035-08-21"></option>
+                                <option value="23 Aug 2035 NTB" data-value="2035-08-23"></option>
+                                <option value="28 Aug 2035 OMO" data-value="2035-08-28"></option>
+                                <option value="30 Aug 2035 NTB" data-value="2035-08-30"></option>
+                                <option value="4 Sep 2035 OMO" data-value="2035-09-04"></option>
+                                <option value="6 Sep 2035 NTB" data-value="2035-09-06"></option>
+                                <option value="11 Sep 2035 OMO" data-value="2035-09-11"></option>
+                                <option value="13 Sep 2035 NTB" data-value="2035-09-13"></option>
+                                <option value="18 Sep 2035 OMO" data-value="2035-09-18"></option>
+                                <option value="20 Sep 2035 NTB" data-value="2035-09-20"></option>
+                                <option value="25 Sep 2035 OMO" data-value="2035-09-25"></option>
+                                <option value="27 Sep 2035 NTB" data-value="2035-09-27"></option>
+                                <option value="2 Oct 2035 OMO" data-value="2035-10-02"></option>
+                                <option value="4 Oct 2035 NTB" data-value="2035-10-04"></option>
+                            </datalist>
+                        </div>
+                        <div>
+                            <label for="discountRate" class="block text-sm font-medium text-gray-700">Discount Rate (%)</label>
+                            <input type="text" id="discountRate" inputmode="decimal" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500" placeholder="e.g., 15.3">
+                        </div>
+                        <div>
+                           <label for="settlementDate" class="block text-sm font-medium text-gray-700">Settlement Date</label>
+                           <input type="text" id="settlementDate" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500" placeholder="dd mmm yyyy">
+                        </div>
+                        <div>
+                            <label for="considerationCalculated" class="block text-sm font-medium text-gray-700">Consideration (₦)</label>
+                            <input type="text" id="considerationCalculated" class="mt-1 block w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-md shadow-sm" disabled>
+                        </div>
+                        <div>
+                            <label for="yieldCalculated" class="block text-sm font-medium text-gray-700">Yield (%)</label>
+                            <input type="text" id="yieldCalculated" class="mt-1 block w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-md shadow-sm" disabled>
+                        </div>
+                        <div>
+                            <label for="tenorCalculated" class="block text-sm font-medium text-gray-700">Tenor (days)</label>
+                            <input type="text" id="tenorCalculated" class="mt-1 block w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-md shadow-sm" disabled>
+                        </div>
+                        <div>
+                            <label for="priceCalculated" class="block text-sm font-medium text-gray-700">Price (per ₦100)</label>
+                            <input type="text" id="priceCalculated" class="mt-1 block w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-md shadow-sm" disabled>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // --- Calculator Logic ---
+        /**
+         * Checks if a given year is a leap year.
+         * @param {number} year The year to check.
+         * @returns {boolean} True if it's a leap year, false otherwise.
+         */
+        function isLeapYear(year) {
+            return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+        }
+
+        /**
+         * Parses a string value to a number, understanding suffixes like k, m, b, and scientific notation.
+         * @param {string} value The string value from the input field.
+         * @returns {number} The parsed number, or NaN if invalid.
+         */
+        function parseFaceValue(value) {
+            if (!value) return NaN;
+            let cleanValue = String(value).replace(/,/g, '').trim().toLowerCase();
+            let num;
+
+            if (cleanValue.endsWith('b') || cleanValue.endsWith('bn')) {
+                const numberPart = cleanValue.replace(/bn?$/, '');
+                num = parseFloat(numberPart) * 1e9;
+            } else if (cleanValue.endsWith('m')) {
+                const numberPart = cleanValue.replace(/m$/, '');
+                num = parseFloat(numberPart) * 1e6;
+            } else if (cleanValue.endsWith('k')) {
+                const numberPart = cleanValue.replace(/k$/, '');
+                num = parseFloat(numberPart) * 1e3;
+            } else {
+                // This handles regular numbers and 'e' notation (e.g., 1e6)
+                num = parseFloat(cleanValue);
+            }
+            return num;
+        }
+
+        function calculate() {
+            // --- Get all inputs ---
+            const faceValue = parseFaceValue(document.getElementById('faceValue').value);
+            const discountRate = parseFloat(document.getElementById('discountRate').value);
+            const tenorInput = document.getElementById('tenorInput');
+            const settlementDateStr = document.getElementById('settlementDate').value;
+            
+            const selectedText = tenorInput.value;
+            const maturitiesDatalist = document.getElementById('maturities');
+            let maturityDateValue = null;
+            let maturityDate = null; // Will hold the final Date object
+
+            // Find the option in the datalist that matches the input's value
+            // Since the datalist might be filtered, check if the value is valid against the FULL inventory if needed
+            // But for now, check against current DOM options (which are filtered)
+            for (const option of maturitiesDatalist.options) {
+                if (option.value === selectedText) {
+                    maturityDateValue = option.getAttribute('data-value');
+                    break;
+                }
+            }
+            
+            // Fallback: if not found in filtered list, try to parse from text if it matches pattern
+            // But easier is to rely on datalist selection.
+
+            // --- Tenor Calculation (independent) ---
+            let tenor = NaN;
+            let daysInYear = 365;
+            const tenorCalculatedInput = document.getElementById('tenorCalculated');
+
+            if (maturityDateValue && settlementDateStr) {
+                 // Process Settlement Date
+                const settlementDate = new Date(settlementDateStr);
+                let localSettlementDate = settlementDate;
+                if (/^\d{4}-\d{2}-\d{2}$/.test(settlementDateStr)) { // check if format is yyyy-mm-dd
+                     const userTimezoneOffset = settlementDate.getTimezoneOffset() * 60000;
+                     localSettlementDate = new Date(settlementDate.getTime() + userTimezoneOffset);
+                }
+                
+                // Process Maturity Date
+                const tempMaturityDate = new Date(maturityDateValue);
+                const userTimezoneOffsetMaturity = tempMaturityDate.getTimezoneOffset() * 60000;
+                maturityDate = new Date(tempMaturityDate.getTime() + userTimezoneOffsetMaturity);
+                
+                const timeDiff = maturityDate.getTime() - localSettlementDate.getTime();
+
+                if (timeDiff > 0) {
+                    tenor = Math.round(timeDiff / (1000 * 60 * 60 * 24));
+                    tenorCalculatedInput.value = `${tenor} Days`;
+                    // Check if the maturity year is a leap year
+                    if (isLeapYear(maturityDate.getFullYear())) {
+                        daysInYear = 366;
+                    }
+                } else {
+                    tenorCalculatedInput.value = '';
+                }
+            } else {
+                tenorCalculatedInput.value = '';
+            }
+
+            // --- Financial Calculation (dependent on all fields) ---
+            if (isNaN(faceValue) || isNaN(discountRate) || isNaN(tenor) || faceValue <= 0 || discountRate < 0) {
+                document.getElementById('considerationCalculated').value = '';
+                document.getElementById('yieldCalculated').value = '';
+                document.getElementById('priceCalculated').value = '';
+                return;
+            }
+            
+            const discountAmount = (faceValue * (discountRate/100) * tenor) / daysInYear;
+            const purchasePrice = faceValue - discountAmount;
+            const effectiveYield = ((discountAmount / purchasePrice) * (daysInYear / tenor)) * 100;
+            const pricePer100 = (1 - ((discountRate / 100) * tenor) / daysInYear) * 100;
+
+            
+            document.getElementById('considerationCalculated').value = `₦${purchasePrice.toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('priceCalculated').value = `₦${pricePer100.toFixed(4)}`;
+            document.getElementById('yieldCalculated').value = `${effectiveYield.toFixed(4)}%`;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+             const faceValueInput = document.getElementById('faceValue');
+             const discountRateInput = document.getElementById('discountRate');
+             const tenorInput = document.getElementById('tenorInput');
+             const clearTenorBtn = document.getElementById('clearTenor');
+             const settlementDateInput = document.getElementById('settlementDate');
+             const maturitiesDatalist = document.getElementById('maturities');
+
+            // 1. Extract full inventory from HTML on load
+            const maturityInventory = Array.from(maturitiesDatalist.options).map(opt => ({
+                value: opt.value,
+                dateStr: opt.getAttribute('data-value')
+            }));
+
+            // --- Smart Filter Function ---
+            function filterMaturities(searchText = "") {
+                const today = new Date();
+                today.setHours(0, 0, 0, 0); // Set to midnight today, local time
+
+                // Calculate date exactly one year from now
+                const oneYearFromNow = new Date(today);
+                oneYearFromNow.setFullYear(today.getFullYear() + 1);
+                
+                // Normalize search text: "25 d" -> ["25", "d"]
+                const searchTokens = searchText.toLowerCase().trim().split(/\s+/).filter(t => t.length > 0);
+                const isSearching = searchTokens.length > 0;
+
+                // Clear current options to rebuild
+                maturitiesDatalist.innerHTML = '';
+
+                const fragment = document.createDocumentFragment();
+
+                maturityInventory.forEach(item => {
+                    if (!item.dateStr) return;
+                    
+                    const [year, month, day] = item.dateStr.split('-').map(Number);
+                    const localMaturityDate = new Date(year, month - 1, day);
+                    
+                    // 1. Date Logic:
+                    // - Must be in the future (or today)
+                    if (localMaturityDate < today) return;
+
+                    // CONSTRAINT: STRICT 1 YEAR LIMIT (always applied)
+                    if (localMaturityDate > oneYearFromNow) return;
+
+                    // 2. Smart Text Matching Logic
+                    let isMatch = true;
+                    if (isSearching) {
+                        const itemWords = item.value.toLowerCase().split(/\s+/);
+                        
+                        // Check if EVERY search token matches the start of AT LEAST ONE word in the item
+                        // e.g. Input "25 d" -> "25" matches "25", "d" matches "dec"
+                        isMatch = searchTokens.every(token => {
+                            return itemWords.some(word => word.startsWith(token));
+                        });
+                    }
+
+                    if (isMatch) {
+                        const opt = document.createElement('option');
+                        opt.value = item.value;
+                        opt.setAttribute('data-value', item.dateStr);
+                        fragment.appendChild(opt);
+                    }
+                });
+                
+                maturitiesDatalist.appendChild(fragment);
+            }
+
+            // Run initial filter (Empty -> Show 1 year window)
+            filterMaturities(); 
+
+            // --- Clear Button Logic ---
+            function toggleClearButton() {
+                if (tenorInput.value.length > 0) {
+                    clearTenorBtn.classList.remove('hidden');
+                    // Apply large padding ONLY on desktop (md breakpoint) to prevent overlap there. 
+                    // Mobile has a specific large padding (pr-[140px]) to match the button at 140px
+                    tenorInput.classList.remove('pr-10');
+                    tenorInput.classList.add('pr-[140px]', 'md:pr-[225px]');
+                } else {
+                    clearTenorBtn.classList.add('hidden');
+                    // Remove both large paddings
+                    tenorInput.classList.remove('pr-[140px]', 'md:pr-[225px]');
+                    tenorInput.classList.add('pr-10');
+                }
+            }
+
+            // Initial check
+            toggleClearButton();
+
+            // Clear action
+            clearTenorBtn.addEventListener('click', () => {
+                tenorInput.value = '';
+                toggleClearButton();
+                filterMaturities(); // Reset list to default 1-year view
+                calculate(); // Recalculate (clears results)
+                tenorInput.focus();
+            });
+
+            // Listen for typing to toggle button AND filter list
+            tenorInput.addEventListener('input', (e) => {
+                toggleClearButton();
+                filterMaturities(e.target.value);
+                calculate();
+            });
+
+
+             // --- Face Value Formatting & Navigation ---
+            
+            // NEW: Real-time formatting listener
+            faceValueInput.addEventListener('input', (e) => {
+                // 1. Check for shortcuts (k, m, b, e) - if present, don't auto-format formatting conflicts
+                if (/[kmbe]/i.test(faceValueInput.value)) {
+                    calculate();
+                    return;
+                }
+
+                // 2. Save cursor position and current state
+                const cursorStart = faceValueInput.selectionStart;
+                const originalValue = faceValueInput.value;
+                
+                // 3. Count non-comma characters before cursor to restore position later
+                let nonCommasBeforeCursor = 0;
+                for (let i = 0; i < cursorStart; i++) {
+                    if (originalValue[i] !== ',') nonCommasBeforeCursor++;
+                }
+
+                // 4. Get raw number
+                const rawValue = originalValue.replace(/,/g, '');
+                
+                // 5. Format if it is a valid number or partial number
+                if (!isNaN(rawValue) && rawValue !== '') {
+                    const parts = rawValue.split('.');
+                    // Format integer part with commas
+                    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                    const formattedValue = parts.join('.');
+
+                    // 6. Update value if formatting changed
+                    if (originalValue !== formattedValue) {
+                        faceValueInput.value = formattedValue;
+
+                        // 7. Restore cursor position
+                        let newCursorPos = 0;
+                        let nonCommasSeen = 0;
+                        for (let i = 0; i < formattedValue.length; i++) {
+                            if (formattedValue[i] !== ',') {
+                                nonCommasSeen++;
+                            }
+                            if (nonCommasSeen >= nonCommasBeforeCursor && formattedValue[i] !== ',') {
+                                // Cursor goes after the character we just counted
+                                newCursorPos = i + 1;
+                                break;
+                            } else if (nonCommasSeen === nonCommasBeforeCursor && formattedValue[i] === ',') {
+                                // Special case: we are at the correct non-comma count, but sitting on a comma
+                                newCursorPos = i; 
+                            }
+                        }
+                        // Edge case: cursor at start
+                        if (nonCommasBeforeCursor === 0) newCursorPos = 0;
+                        
+                        faceValueInput.setSelectionRange(newCursorPos, newCursorPos);
+                    }
+                }
+                
+                calculate();
+            });
+
+            // Restore expansion on blur (e.g. 1b -> 1,000,000,000 when leaving field)
+            faceValueInput.addEventListener('blur', () => {
+                const num = parseFaceValue(faceValueInput.value);
+                if (!isNaN(num)) {
+                    faceValueInput.value = num.toLocaleString('en-US');
+                }
+            });
+
+            faceValueInput.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    faceValueInput.blur();
+                    tenorInput.focus();
+                }
+            });
+            
+            // --- Tenor Input Navigation ---
+            tenorInput.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    tenorInput.blur();
+                    discountRateInput.focus();
+                }
+            });
+
+             // --- Discount Rate Navigation ---
+            discountRateInput.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    discountRateInput.blur();
+                    settlementDateInput.focus();
+                }
+            });
+
+            // --- Discount Rate Formatting (NEW) ---
+            discountRateInput.addEventListener('blur', () => {
+                const val = parseFloat(discountRateInput.value);
+                if (!isNaN(val)) {
+                    discountRateInput.value = val.toFixed(2);
+                }
+            });
+            
+            // --- Settlement Date Navigation ---
+            settlementDateInput.addEventListener('keydown', (event) => {
+                 if (event.key === 'Enter') {
+                    event.preventDefault();
+                    settlementDateInput.blur();
+                }
+            });
+
+            // --- Settlement Date Formatting ---
+             // Converts a date object to 'YYYY-MM-DD' format
+             const toYyyyMmDd = (date) => {
+                const d = new Date(date);
+                let month = '' + (d.getMonth() + 1);
+                let day = '' + d.getDate();
+                const year = d.getFullYear();
+
+                if (month.length < 2) month = '0' + month;
+                if (day.length < 2) day = '0' + day;
+
+                return [year, month, day].join('-');
+             }
+
+             // When the user clicks into the field...
+             settlementDateInput.addEventListener('focus', () => {
+                // ...if it has a formatted text value, convert it to YYYy-MM-DD...
+                if (settlementDateInput.value && settlementDateInput.type === 'text') {
+                    const date = new Date(settlementDateInput.value);
+                    if (!isNaN(date)) {
+                        settlementDateInput.value = toYyyyMmDd(date);
+                    }
+                }
+                // ...then change the input type to 'date' to show the calendar.
+                settlementDateInput.type = 'date';
+                settlementDateInput.select();
+             });
+
+             // When the user clicks away from the field...
+             settlementDateInput.addEventListener('blur', () => {
+                // ...if a date was selected...
+                if (settlementDateInput.value) {
+                     const date = new Date(settlementDateInput.value);
+                     const userTimezoneOffset = date.getTimezoneOffset() * 60000;
+                     const localDate = new Date(date.getTime() + userTimezoneOffset);
+
+                     // ...change the type back to 'text' and display the formatted date.
+                     settlementDateInput.type = 'text';
+                     settlementDateInput.value = localDate.toLocaleDateString('en-GB', {
+                         day: 'numeric',
+                         month: 'long',
+                         year: 'numeric'
+                     });
+                 } else {
+                    // If left empty, just ensure it's a text input with the placeholder.
+                    settlementDateInput.type = 'text';
+                    settlementDateInput.placeholder = 'dd mmm yyyy';
+                 }
+             });
+
+            function setDefaultDate() {
+                const today = new Date();
+                const localDate = new Date(today.getTime() - (today.getTimezoneOffset() * 60000));
+                
+                settlementDateInput.value = localDate.toLocaleDateString('en-GB', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+                calculate();
+            }
+            setDefaultDate();
+
+
+             // --- Calculation Triggers ---
+             faceValueInput.addEventListener('input', calculate);
+             tenorInput.addEventListener('input', calculate);
+             discountRateInput.addEventListener('input', calculate);
+             settlementDateInput.addEventListener('change', calculate);
+        });
+    </script>
+</body>
+</html>
